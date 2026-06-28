@@ -2,6 +2,7 @@
 
 import base64
 import os
+import sys
 from typing import Optional
 
 # Text-to-SQL pipeline overview:
@@ -9,12 +10,17 @@ from typing import Optional
 # 2) Ask the model for SQL (and fix it on errors).
 # 3) Execute the query, summarize the results, and render tables/charts.
 
+PROJECT_ROOT = os.path.dirname(__file__)
+SRC_DIR = os.path.join(PROJECT_ROOT, "src")
+if SRC_DIR not in sys.path:
+    sys.path.insert(0, SRC_DIR)
+
 import streamlit as st
 import streamlit.components.v1 as components
 from langchain_ollama.llms import OllamaLLM
 
-from artifacts.config_utils import build_db_url, get_setting, load_dotenv_file
-from artifacts.chat_utils import (
+from query_assistant.artifacts.config_utils import build_db_url, get_setting, load_dotenv_file
+from query_assistant.artifacts.chat_utils import (
     get_db_display_name,
     get_last_result,
     is_followup_plot_request,
@@ -22,9 +28,9 @@ from artifacts.chat_utils import (
     parse_chart_intent,
     query_with_retries,
 )
-from artifacts.db_utils import extract_schema
-from artifacts.llm_utils import generate_answer
-from artifacts.viz_utils import charts_available, render_results
+from query_assistant.artifacts.db_utils import extract_schema
+from query_assistant.artifacts.llm_utils import generate_answer
+from query_assistant.artifacts.viz_utils import charts_available, render_results
 
 # Load environment variables from a local .env file when present.
 load_dotenv_file(os.getenv("DOTENV_PATH", ".env"))

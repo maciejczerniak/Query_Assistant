@@ -1,0 +1,36 @@
+[tool.poetry]
+name = "query-assistant"
+version = "0.1.0"
+description = "Streamlit text-to-SQL assistant with SQL guardrails and optional charts."
+authors = ["Portfolio Project"]
+readme = "README.md"
+packages = [{ include = "query_assistant", from = "src" }]
+
+[tool.poetry.dependencies]
+python = ">=3.10,<3.13"
+langchain-core = "1.2.7"
+langchain-ollama = "1.0.1"
+pandas = "2.3.3"
+plotly = "6.5.2"
+PyMySQL = "1.1.2"
+SQLAlchemy = "2.0.45"
+streamlit = "1.53.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.4.0"
+pytest-cov = "^7.0.0"
+
+[tool.coverage.run]
+branch = true
+omit = [
+    "src/query_assistant/artifacts/db_utils.py",
+    "src/query_assistant/artifacts/viz_utils.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

@@ -1,2 +1,8 @@
 .env
 .streamlit/secrets.toml
+__pycache__/
+*.py[cod]
+.coverage
+.pytest_cache/
+.venv/
+venv/

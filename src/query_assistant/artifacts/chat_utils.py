@@ -9,10 +9,10 @@ from urllib.parse import urlsplit
 
 from langchain_ollama.llms import OllamaLLM
 
-from artifacts.config_utils import get_setting
-from artifacts.db_utils import run_query
-from artifacts.llm_utils import fix_sql_query, to_sql_query
-from artifacts.sql_safety import ensure_limit, sql_safety_reason
+from query_assistant.artifacts.config_utils import get_setting
+from query_assistant.artifacts.db_utils import run_query
+from query_assistant.artifacts.llm_utils import fix_sql_query, to_sql_query
+from query_assistant.artifacts.sql_safety import ensure_limit, sql_safety_reason
 
 
 def parse_chart_intent(user_prompt: str, show_chart_toggle: bool) -> Dict[str, Any]:
